@@ -34,7 +34,7 @@ Install Java 21, Maven (or use the included Maven wrapper), Node.js and npm. Pro
 4. In another terminal, open `expense-frontend/`, run `npm ci`, then `npm start`.
 5. Open the React application at http://localhost:3000.
 
-The backend listens on port 8080 by default.
+The backend listens on port 8080 by default. For deployment, set the frontend environment variable `REACT_APP_API_URL` to the public backend base URL before building, and set backend `APP_ALLOWED_ORIGIN` to the deployed frontend origin. Copy `expense-frontend/.env.example` for local configuration if needed.
 
 ## API overview
 

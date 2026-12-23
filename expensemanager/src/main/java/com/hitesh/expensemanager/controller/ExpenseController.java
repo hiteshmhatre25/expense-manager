@@ -18,7 +18,7 @@ import com.hitesh.expensemanager.model.Expense;
 import com.hitesh.expensemanager.service.ExpenseService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "${APP_ALLOWED_ORIGIN:http://localhost:3000}")
 @RequestMapping("/api/expenses")
 public class ExpenseController {
 

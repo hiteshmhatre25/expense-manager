@@ -1,9 +1,10 @@
+import { API_BASE_URL } from "../apiConfig";
 import axios from "axios";
 
 function ExpenseList({ expenses, onEdit }) {
 
   const deleteExpense = async (id) => {
-    await axios.delete(`http://localhost:8080/api/expenses/${id}`);
+    await axios.delete(`${API_BASE_URL}/api/expenses/${id}`);
     window.location.reload(); // you can improve later
   };
 

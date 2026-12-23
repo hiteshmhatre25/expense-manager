@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./apiConfig";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import AddExpense from "./components/AddExpense";
@@ -11,12 +12,12 @@ function App() {
   const [editingExpense, setEditingExpense] = useState(null);
 
   const fetchExpenses = () => {
-    axios.get("http://localhost:8080/api/expenses")
+    axios.get(`${API_BASE_URL}/api/expenses`)
       .then((res) => setExpenses(res.data));
   };
 
   const fetchCategoryTotals = () => {
-    axios.get("http://localhost:8080/api/expenses/category-total")
+    axios.get(`${API_BASE_URL}/api/expenses/category-total`)
       .then((res) => setCategoryData(res.data));
   };
 

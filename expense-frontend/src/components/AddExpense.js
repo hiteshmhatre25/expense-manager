@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../apiConfig";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -24,12 +25,12 @@ function AddExpense({ fetchExpenses, fetchCategoryTotals, editingExpense, setEdi
 
     if (editingExpense) {
       await axios.put(
-        `http://localhost:8080/api/expenses/${editingExpense.id}`, 
+        `${API_BASE_URL}/api/expenses/${editingExpense.id}`, 
         expense
       );
       setEditingExpense(null);
     } else {
-      await axios.post("http://localhost:8080/api/expenses", expense);
+      await axios.post(`${API_BASE_URL}/api/expenses`, expense);
     }
 
     // CLEAR FORM
